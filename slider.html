@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>Versets Aléatoires</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:#f4f6f8;color:#1f2933;transition:.3s;}
+body.dark{background:#020617;color:#e5e7eb;}
+header{background:#2563eb;color:white;padding:15px;text-align:center;}
+.container{max-width:800px;margin:auto;padding:20px;text-align:center;}
+.card{background:white;padding:20px;margin:20px 0;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+body.dark .card{background:#1e293b;}
+button{background:#16a34a;color:white;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;margin:5px;}
+button:hover{opacity:.9;}
+#themeBtn{background:#2563eb;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📖 Versets Aléatoires</h1>
+<button id="themeBtn">🌙 Mode sombre</button>
+</header>
+
+<div class="container">
+<div class="card" id="verseCard">Cliquez sur "Verset Suivant" pour commencer</div>
+<button onclick="nextVerse()">🎲 Verset Suivant</button>
+<br>
+<a href="histoire.html"><button>📜 Histoire</button></a>
+
+<a href="quiz.html"><button>📜 Quiz</button></a>
+</div>
+
+<script>
+// Mode sombre
+const btn=document.getElementById("themeBtn");
+if(localStorage.theme==="dark"){document.body.classList.add("dark");btn.textContent="☀️ Mode clair";}
+btn.onclick=()=>{
+document.body.classList.toggle("dark");
+localStorage.theme=document.body.classList.contains("dark")?"dark":"light";
+btn.textContent=document.body.classList.contains("dark")?"☀️ Mode clair":"🌙 Mode sombre";
+};
+
+// Liste de livres sélectionnés avec un verset clé par livre
+const verses=[
+{book:"Genèse",verse:"1:1",text:"Au commencement, Dieu créa les cieux et la terre."},
+{book:"Exode",verse:"14:14",text:"L'Éternel combattra pour vous."},
+{book:"Psaumes",verse:"23:1",text:"L'Éternel est mon berger, je ne manquerai de rien."},
+{book:"Proverbes",verse:"3:5",text:"Confie-toi en l'Éternel de tout ton cœur."},
+{book:"Ésaïe",verse:"41:10",text:"Ne crains rien, car je suis avec toi."},
+{book:"Jérémie",verse:"29:11",text:"Car je connais les projets que j'ai formés pour vous."},
+{book:"Josué",verse:"1:9",text:"Fortifie-toi et prends courage."},
+{book:"Daniel",verse:"6:22",text:"Mon Dieu a envoyé son ange et m'a délivré."},
+{book:"Job",verse:"1:21",text:"L'Éternel a donné, l'Éternel a ôté."},
+{book:"Matthieu",verse:"5:9",text:"Heureux ceux qui procurent la paix."},
+{book:"Marc",verse:"10:14",text:"Laissez venir à moi les petits enfants."},
+{book:"Luc",verse:"1:37",text:"Car rien n'est impossible à Dieu."},
+{book:"Jean",verse:"3:16",text:"Car Dieu a tant aimé le monde."},
+{book:"Romains",verse:"8:28",text:"Tout concourt au bien de ceux qui aiment Dieu."}
+];
+
+function nextVerse(){
+const r=Math.floor(Math.random()*verses.length);
+const v=verses[r];
+document.getElementById("verseCard").innerHTML=
+`<b>${v.book} ${v.verse}</b><br>${v.text}`;
+}
+</script>
+
+</body>
+</html>
